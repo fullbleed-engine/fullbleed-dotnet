@@ -2,7 +2,7 @@ name: Release NuGet
 
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', 'aspnet-v*']
   workflow_dispatch:
 
 permissions:
@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   validate:
+    if: "!startsWith(github.ref, 'refs/tags/aspnet-v')"
     uses: ./.github/workflows/ci.yml
 
   publish:
@@ -55,3 +56,43 @@ jobs:
           $manifest = Get-Content artifacts/packages/package-manifest.json -Raw | ConvertFrom-Json
           dotnet nuget push (Join-Path artifacts/packages $manifest.package.file) --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json
           if ($LASTEXITCODE -ne 0) { throw 'NuGet publication failed.' }
+
+  validate-aspnet:
+    if: startsWith(github.ref, 'refs/tags/aspnet-v')
+    uses: ./.github/workflows/aspnet.yml
+
+  publish-aspnet:
+    if: startsWith(github.ref, 'refs/tags/aspnet-v')
+    needs: validate-aspnet
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: aspnet-packages
+          path: aspnet-feed
+      - name: Check source commit, version and both package hashes
+        working-directory: aspnet-feed
+        run: |
+          test "$(cat SOURCE_COMMIT)" = "$GITHUB_SHA"
+          name="FullBleed.AspNetCore.${GITHUB_REF_NAME#aspnet-v}"
+          test -f "$name.nupkg"
+          test -f "$name.snupkg"
+          sha256sum --check --strict SHA256SUMS
+      - name: Sign in to NuGet
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Publish the tested ASP.NET Core adapter and symbols
+        working-directory: aspnet-feed
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          dotnet nuget push "FullBleed.AspNetCore.${GITHUB_REF_NAME#aspnet-v}.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json

@@ -370,3 +370,19 @@ consumer. Independent PDF inspection checks the selected text fonts and saved
 previews across all twelve platform/runtime combinations. The retained public
 0.2.10 control supplies eleven incorrect font selections and two healthy
 controls; the candidate must correct the failures and preserve those controls.
+
+## Razor results for ASP.NET Core
+
+`src/FullBleed.AspNetCore` is a separate managed NuGet package. It consumes the published `FullBleed.DotNet` package pinned in `Directory.Packages.props`. It can be released without rebuilding the Rust bridge. Its sample and consumer tests stay outside the native solution because they restore the finished adapter.
+
+With a .NET 10 SDK, Python 3.12 and the PDF readers in `.github/workflows/aspnet.yml`, run the following from the checkout in a POSIX shell. The pack command runs outside the repository so the .NET 8 SDK pin for the native solution stays in effect for its own builds.
+
+```sh
+repo="$PWD"
+(cd "$(mktemp -d)" && dotnet pack "$repo/src/FullBleed.AspNetCore" -c Release -o "$repo/artifacts/aspnet-feed")
+python tools/verify_aspnet.py --feed artifacts/aspnet-feed --output artifacts/aspnet-results
+```
+
+The verifier assembles the sample ZIP, extracts it away from the checkout, restores the candidate into a fresh package cache and runs the published app. It checks the HTTP responses, PDF text, dimensions, studio mark and repeated bytes. A second app covers MVC layout and partial resolution, asynchronous rendering, request scopes, escaping, cancellation, errors, saturation and recovery. Omit `--feed` to exercise the public package.
+
+For a release, synchronize the adapter version in its project, sample, test consumer and package README. Use an `aspnet-vX.Y.Z` tag on the verified commit. The release workflow rebuilds the adapter and runs the consumer matrix before publishing the same package with the repository's NuGet trusted publisher. Native binding releases retain their existing `vX.Y.Z` tags.

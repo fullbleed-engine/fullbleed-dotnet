@@ -1,0 +1,26 @@
+@using Microsoft.AspNetCore.Components
+@inject BarrierState State
+@inject ScopeMarker Marker
+<p>@message</p>
+<p>@Marker.Value</p>
+@code {
+    [Parameter] public string Value { get; set; } = "default";
+    [Parameter] public CancellationTokenSource? Abort { get; set; }
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Yield();
+        if (Value == "hold")
+        {
+            State.Entered.TrySetResult();
+            await State.Resume.Task.WaitAsync(TimeSpan.FromSeconds(45));
+        }
+        if (Value == "throw")
+        {
+            throw new InvalidOperationException("private-order-marker");
+        }
+        Abort?.Cancel();
+        message = "completed " + Value;
+    }
+}

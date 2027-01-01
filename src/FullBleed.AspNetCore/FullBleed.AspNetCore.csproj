@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageId>FullBleed.AspNetCore</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Fullbleed contributors</Authors>
+    <Description>Return a Razor MVC view or a Blazor component as a PDF in ASP.NET Core. Use a controller or Minimal API, print CSS and embedded fonts. Runs in process with FullBleed.DotNet, without a browser.</Description>
+    <PackageTags>aspnetcore;razor;blazor;mvc;minimal-api;view-to-pdf;html-to-pdf;pdf;invoice;fullbleed</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/fullbleed-engine/fullbleed-dotnet</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/fullbleed-engine/fullbleed-dotnet/tree/master/samples/RazorInvoice</PackageProjectUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="FullBleed.DotNet" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

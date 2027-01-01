@@ -1,0 +1,63 @@
+name: ASP.NET Core package
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    name: Pack Razor adapter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Assemble the managed adapter against the published engine
+        working-directory: ${{ runner.temp }}
+        run: |
+          dotnet pack "$GITHUB_WORKSPACE/src/FullBleed.AspNetCore" -c Release -o "$GITHUB_WORKSPACE/aspnet-feed"
+          cd "$GITHUB_WORKSPACE/aspnet-feed"
+          sha256sum *.nupkg *.snupkg > SHA256SUMS
+          echo "$GITHUB_SHA" > SOURCE_COMMIT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aspnet-packages
+          path: aspnet-feed/
+          if-no-files-found: error
+
+  consumer:
+    name: Razor on ${{ matrix.os }}
+    needs: pack
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: aspnet-packages
+          path: aspnet-feed
+      - run: python -m pip install pypdf==6.19.0 pypdfium2==5.14.0 pillow==12.3.0
+      - name: Restore the exact package and exercise the standalone project and error controls
+        run: python tools/verify_aspnet.py --feed aspnet-feed --output aspnet-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: razor-${{ matrix.os }}
+          path: aspnet-results/
+          if-no-files-found: error
