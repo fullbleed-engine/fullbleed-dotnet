@@ -4,6 +4,8 @@ Generate deterministic PDFs from HTML/CSS in C# with [Fullbleed PDF Engine](http
 
 [Try your HTML/CSS in the browser playground](https://docs.fullbleed.dev/playground/) or [browse designed PDF examples and their source](https://docs.fullbleed.dev/examples/). The library and its native bridge are MIT-licensed; bundled dependencies and fonts retain their own notices.
 
+**Using ASP.NET Core?** Return an existing MVC view with `View("Invoice", order).ToPdf()` or print a Blazor component from a Minimal API. The [Razor package guide](https://github.com/fullbleed-engine/fullbleed-dotnet/tree/master/src/FullBleed.AspNetCore) covers both paths. The [Tide Kiln project](https://github.com/fullbleed-engine/fullbleed-dotnet/tree/master/samples/RazorInvoice) prints an invoice and a price-free packing slip from one order.
+
 This repository contains two complementary integration layers:
 
 - `FullBleedEngine` calls a small, panic-safe C ABI over the Rust engine. Use it for in-process rendering, high-volume batches, and compiled VDP.
@@ -17,7 +19,7 @@ Version `0.2.11` uses Fullbleed `2.5.51`. A winning `font-family` replaces an ea
 
 Component trees and styles are immutable after construction. Text and attributes are escaped, LINQ children are enumerated once, and custom components are normal methods returning elements. Read the [component guide](https://github.com/fullbleed-engine/fullbleed-dotnet/blob/master/docs/components.md), including [how class names and styles connect](https://github.com/fullbleed-engine/fullbleed-dotnet/blob/master/docs/components.md#class-names-and-styles).
 
-CI assembles one NuGet package and consumes it separately on each supported platform and .NET version. It checks the designed component invoice, paid/empty/credit variants, escaping, multi-page tables, class selectors, inline overrides, compiled bindings and batching with independent PDF readers. Existing font, layout and tagged-structure checks remain in the [development workflow](https://github.com/fullbleed-engine/fullbleed-dotnet/blob/master/docs/development.md).
+CI assembles one native binding package and consumes it separately on each supported platform and .NET version. It checks the designed component invoice, paid/empty/credit variants, escaping, multi-page tables, class selectors, inline overrides, compiled bindings and batching with independent PDF readers. Existing font, layout and tagged-structure checks remain in the [development workflow](https://github.com/fullbleed-engine/fullbleed-dotnet/blob/master/docs/development.md).
 
 Supported package targets in the current build pipeline:
 

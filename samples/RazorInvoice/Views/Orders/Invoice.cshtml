@@ -1,0 +1,32 @@
+@model Order
+<header>
+  <table><tr><td>
+    <div class="brand">Tide Kiln</div>
+    <div class="label">Studio ceramics / Trade orders</div>
+  </td><td class="mark"><img width="196" height="67" src="kiln.svg" alt="" /></td></tr></table>
+</header>
+<h1>Invoice</h1>
+<table class="details">
+    <tr><td class="wide"><div class="label">Billed to</div>
+        <strong>@Model.Customer</strong><br />@Model.Street<br />@Model.City</td>
+        <td><div class="label">Invoice no.</div>@Model.Number<br />01 Jun 2027</td>
+        <td><div class="label">Due by</div>@ViewData["Due"]<br />Terms 14 days</td>
+    </tr>
+</table>
+<table class="items">
+    <thead><tr><th class="wide">Piece</th><th>Glaze</th><th class="num">Qty</th><th class="num">Each</th><th class="num">USD</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model.Items)
+    {
+        <tr><td>@item.Name</td><td>@item.Glaze</td><td class="num">@item.Quantity</td>
+            <td class="num">@Order.Money(item.Price)</td><td class="num">@Order.Money(item.Total)</td></tr>
+    }
+    </tbody>
+</table>
+<table class="total">
+    <tr><td class="label">Amount due</td><td class="amount">USD @Order.Money(Model.Total)</td></tr>
+</table>
+<footer>
+    <div class="label">Payment reference</div>
+    Please include @Model.Number with your payment. Thank you for supporting our studio.
+</footer>

@@ -1,0 +1,32 @@
+@page { size: A4; margin: 16mm 17mm; }
+body {
+  margin: 0;
+  color: #183830;
+  font-family: Inter;
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+header { border-top: 6pt solid #bf4a2e; padding: 13pt 0 14pt; border-bottom: 1pt solid #183830; }
+.mark { width: 148pt; text-align: right; }
+.brand { font: 30pt 'DM Serif Display'; color: #bf4a2e; }
+.label { font: 13pt 'Bebas Neue'; letter-spacing: 0.25pt; }
+h1 { font: 52pt 'DM Serif Display'; margin: 12pt 0 9pt; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; vertical-align: middle; }
+.details { margin-bottom: 26pt; }
+.details td { vertical-align: top; width: 27%; }
+.details .wide { width: 46%; }
+.details .label { color: #bf4a2e; margin-bottom: 5pt; }
+.items th { background: #183830; color: #fffdf6; font: 13pt 'Bebas Neue'; letter-spacing: 0.25pt; padding: 8pt 10pt; }
+.items td { border-bottom: 0.65pt solid #bccac2; padding: 11pt 10pt; }
+.items .wide { width: 34%; }
+.items .num { text-align: right; }
+.total { background: #f9ede1; color: #9b321d; }
+.total td { padding: 10pt; }
+.slip { background: #e4efe7; color: #183830; }
+.amount { text-align: right; font: 23pt 'DM Serif Display'; }
+.items .packed { width: 50pt; text-align: center; }
+.check { margin: 0 auto; width: 10pt; height: 10pt; border: 1pt solid #183830; }
+footer { margin-top: 36pt; font-size: 10pt; border-top: 1pt solid #183830; padding-top: 11pt; }
+footer .label { margin-bottom: 4pt; }
+.signoff { margin-top: 20pt; }

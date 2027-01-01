@@ -1,0 +1,5 @@
+@model string
+@{ Layout = "_Paper"; }
+<p>@ViewData["stamp"]</p>
+<p>@TempData["id"]</p>
+@await Html.PartialAsync("_Row", Model)
