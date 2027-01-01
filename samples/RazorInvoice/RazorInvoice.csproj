@@ -6,8 +6,20 @@
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
+  <!-- The standalone archive includes Fonts. Only a checkout uses sibling source. -->
+  <Choose>
+    <When Condition="!Exists('Fonts') And Exists('../../src/FullBleed.AspNetCore/FullBleed.AspNetCore.csproj')">
+      <ItemGroup>
+        <ProjectReference Include="../../src/FullBleed.AspNetCore/FullBleed.AspNetCore.csproj" />
+      </ItemGroup>
+    </When>
+    <Otherwise>
+      <ItemGroup>
+        <PackageReference Include="FullBleed.AspNetCore" Version="0.1.0" />
+      </ItemGroup>
+    </Otherwise>
+  </Choose>
   <ItemGroup>
-    <PackageReference Include="FullBleed.AspNetCore" Version="0.1.0" />
     <Content Include="print.css;kiln.svg" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Fonts/*" CopyToOutputDirectory="PreserveNewest" />
     <Content Condition="!Exists('Fonts')" Include="../FullBleed.DotNet.Showcase/Assets/fonts/*" Link="Fonts/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

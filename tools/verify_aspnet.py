@@ -227,6 +227,28 @@ def verify_sample(server, out):
     return checks
 
 
+def verify_checkout(root, expected):
+    """Build the clone without the candidate feed or a cached adapter."""
+    output = root / "from-checkout"
+    cache = root / "checkout-packages"
+    subprocess.run(
+        [
+            "dotnet", "publish", "-c", "Release", "--disable-build-servers",
+            "--source", "https://api.nuget.org/v3/index.json",
+            "--artifacts-path", str(root / "checkout-artifacts"), "-o", str(output),
+        ],
+        cwd=SAMPLE,
+        env=dict(os.environ, NUGET_PACKAGES=str(cache)),
+        check=True,
+        timeout=360,
+    )
+    require(not (cache / ID.lower()).exists(), "Checkout fetched the adapter from a registry")
+    with serve(output / "RazorInvoice.dll") as port:
+        for name, record in expected.items():
+            data = get(port, name + ".pdf")[1]
+            require(digest(data) == record["pdf"], f"Checkout and package differ for {name}")
+
+
 def verify_consumer(dll):
     def component(port):
         return pdf(
@@ -294,6 +316,8 @@ def main():
         sample_dll = publish(root / "RazorInvoice", cache, feed)
         with serve(sample_dll) as port:
             results = verify_sample(port, out)
+        if not args.sample:
+            verify_checkout(root, results)
         dll = publish(consumer, cache, feed)
         shutil.copyfile(FONTS / "Inter-Variable.ttf", dll.parent / "Inter-Variable.ttf")
         verify_consumer(dll)
@@ -308,6 +332,7 @@ def main():
             checks=[
                 "invoice",
                 "packing-slip",
+                *([] if args.sample else ["checkout-matches-package"]),
                 "view-layout-partial",
                 "async-component",
                 "request-scope",
