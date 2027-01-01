@@ -4,7 +4,7 @@ Generate deterministic PDFs from HTML/CSS in C# with [Fullbleed PDF Engine](http
 
 [Try your HTML/CSS in the browser playground](https://docs.fullbleed.dev/playground/) or [browse designed PDF examples and their source](https://docs.fullbleed.dev/examples/). The library and its native bridge are MIT-licensed; bundled dependencies and fonts retain their own notices.
 
-**Using ASP.NET Core?** Return an existing MVC view with `View("Invoice", order).ToPdf()` or print a Blazor component from a Minimal API. The [Razor package guide](https://github.com/fullbleed-engine/fullbleed-dotnet/tree/master/src/FullBleed.AspNetCore) covers both paths. The [Tide Kiln project](https://github.com/fullbleed-engine/fullbleed-dotnet/tree/master/samples/RazorInvoice) prints an invoice and a price-free packing slip from one order.
+**Using ASP.NET Core?** Return an MVC view with `View("Invoice", order).ToPdf()` or print a Blazor component from a Minimal API. [Download the .NET 10 project](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/razor-invoice.zip) to make an [invoice](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/invoice.pdf) and a [packing slip](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/packing-slip.pdf) from one order. [Add PDF output to an existing app](https://docs.fullbleed.dev/guides/aspnet-pdf/) or [run the sample from a clone](samples/RazorInvoice).
 
 This repository contains two complementary integration layers:
 

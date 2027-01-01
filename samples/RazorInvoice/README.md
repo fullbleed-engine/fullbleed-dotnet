@@ -4,7 +4,12 @@ Tide Kiln is a fictional ceramics studio. One order powers two print templates. 
 
 ## Run
 
-Use the .NET 10 SDK on Windows x64, glibc Linux x64 or macOS x64 or Arm64. Open a terminal in the folder containing `RazorInvoice.csproj`. The first run restores packages from NuGet.
+Use the .NET 10 SDK on Windows x64, glibc Linux x64 or macOS x64 or Arm64. Choose one starting point.
+
+- **From a clone**, open a terminal in `samples/RazorInvoice`. The sample builds the adapter from the source in this repository.
+- **From the [standalone ZIP](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/razor-invoice.zip)**, extract the entire archive and open a terminal in `RazorInvoice`. Keep the local `Packages` folder and `NuGet.Config` with the project. This copy uses the bundled unsigned adapter.
+
+Both paths restore `FullBleed.DotNet 0.2.11` from NuGet.org. In the folder containing `RazorInvoice.csproj`, start the server.
 
 ```sh
 dotnet run -c Release --no-launch-profile -- --urls http://127.0.0.1:5080
@@ -31,4 +36,4 @@ The source checkout shares fonts with the showcase project. The standalone ZIP i
 
 The two sample URLs serve synthetic data without authentication. Add authorization and an account-scoped order lookup before serving customer data. Keep the templates, asset paths and stylesheet under application control. Razor escapes the displayed fields. Avoid raw HTML for customer input.
 
-The sample allows one active render at a time. If a request gets HTTP 503, honor `Retry-After` before retrying. An HTTP 500 can indicate a template error, renderer error or reported missing glyph. See the [package guide](https://github.com/fullbleed-engine/fullbleed-dotnet/tree/aspnet-v0.1.0/src/FullBleed.AspNetCore) for limits and the API.
+The sample allows one active render at a time. If a request gets HTTP 503, honor `Retry-After` before retrying. An HTTP 500 can indicate a template error, renderer error or reported missing glyph. See the [ASP.NET Core guide](https://docs.fullbleed.dev/guides/aspnet-pdf/) for limits and the API.

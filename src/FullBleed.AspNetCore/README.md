@@ -6,7 +6,15 @@ Return an MVC view or a Blazor component as a PDF. Razor renders the template on
 
 ## Install
 
-In an ASP.NET Core app, run `dotnet add package FullBleed.AspNetCore --version 0.1.0`. Use the .NET 10 SDK for the sample. Supported native targets are Windows x64, glibc Linux x64 and macOS x64 or Arm64.
+For a new project, extract the [runnable sample](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/razor-invoice.zip). It includes the unsigned adapter package and restores the base library from NuGet.org. For a clone of this repository, [run the sample from source](../../samples/RazorInvoice). Both use the .NET 10 SDK on Windows x64, glibc Linux x64 or macOS x64 or Arm64.
+
+For an existing .NET 10 web app with implicit usings enabled, extract [the adapter source and license](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/razor-adapter-source.zip) next to your `.csproj`. Keep the `FullBleed.AspNetCore` folder intact. Add the base library in that directory.
+
+```sh
+dotnet add package FullBleed.DotNet --version 0.2.11
+```
+
+Use either the source files or the compiled adapter in a project. [Check the download hashes](https://github.com/fullbleed-engine/fullbleed-dotnet/releases/download/aspnet-v0.1.0/SHA256SUMS) and [follow a complete example](https://docs.fullbleed.dev/guides/aspnet-pdf/).
 
 ## MVC view
 
